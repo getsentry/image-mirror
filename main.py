@@ -348,6 +348,15 @@ IMAGES = (
     ),
     Image(
         registry='registry-1.docker.io',
+        source='library/node',
+        tag='22.24.0-alpine',
+        digests=(
+            'sha256:ffa7e4953a77541cb9a9fc153ef4a55087b4d2c6af82fe8395b95beff5465f91',  # noqa: E501
+            'sha256:8b726aa24bfd0598cbb8a4eef9c84528202a3a0958fda4599093a32ee1631589',  # noqa: E501
+        ),
+    ),
+    Image(
+        registry='registry-1.docker.io',
         source='library/postgres',
         tag='14',
         digests=(
