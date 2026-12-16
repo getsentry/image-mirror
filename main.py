@@ -72,6 +72,8 @@ def _digests(registry: str, image: str, tag: str) -> list[tuple[str, str]]:
         return [
             (manifest['platform']['architecture'], manifest['digest'])
             for manifest in ret['manifests']
+            # only linux images can be pulled and re-pushed by `sync`
+            if manifest['platform'].get('os', 'linux') == 'linux'
         ]
     elif resp.headers['Content-Type'] == SINGLE:
         blob = ret['config']['digest']
@@ -246,6 +248,15 @@ IMAGES = (
         tag='6.2.0',
         digests=(
             'sha256:9a69c03fd1757c3154e4f64450d0d27a6decb0dc3a1e401e8fc38e5cea881847',  # noqa: E501
+        ),
+    ),
+    Image(
+        registry='registry-1.docker.io',
+        source='docker/buildkit-syft-scanner',
+        tag='1.13.0',
+        digests=(
+            'sha256:0e72a6912f0dda18e604da07119d7e26a27140c614bc4186179160d5ce9b0c05',  # noqa: E501
+            'sha256:42f83d12c07dd51215962750b46707d4b3af5d96d2ff608bb8566e2d5fba9b2c',  # noqa: E501
         ),
     ),
     Image(
